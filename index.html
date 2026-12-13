@@ -38,6 +38,11 @@
   .legend { display:flex; gap:18px; justify-content:center; margin-top:14px; font-size:.88rem; color:var(--sub); flex-wrap:wrap; }
   .legend span::before { content:"●"; margin-right:5px; }
   .legend .l-home::before { color:#ff7043; } .legend .l-done::before { color:var(--accent); } .legend .l-plan::before { color:#ffb300; } .legend .l-soon::before { color:#b0bec5; }
+  .regions { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; margin-top:18px; }
+  .rbtn { display:block; text-align:center; background:var(--card); border:2px solid #cfd8dc; color:#78909c; font-weight:700; font-size:1.05rem; border-radius:14px; padding:14px 8px; text-decoration:none; cursor:pointer; font-family:inherit; }
+  .rbtn small { display:block; font-size:.75rem; font-weight:400; margin-top:2px; }
+  .rbtn.plan { border-color:#ffb300; color:#e65100; background:#fff8e1; }
+  .rbtn.done { border-color:var(--accent); color:var(--accent2); background:#e0f2f1; }
   footer { text-align:center; color:var(--sub); font-size:.85rem; padding:24px; }
 </style>
 </head>
@@ -72,6 +77,19 @@
   <div class="legend"><span class="l-home">우리 집</span><span class="l-done">다녀온 곳</span><span class="l-plan">여행 예정</span><span class="l-soon">아직 안 간 곳</span></div>
   <p style="text-align:center;margin-top:10px;font-weight:700;color:var(--accent2)">🗺️ 다녀온 곳 <span id="visited-count">0</span>곳 · 하나씩 채워 가는 중</p>
 
+
+  <div class="regions">
+    <a class="rbtn plan" href="chungju.html">충주<small>여행 예정 · 하이라이트 보기</small></a>
+    <button class="rbtn" data-name="서울">서울<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="인천">인천<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="강원">강원<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="충남">충남<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="전북">전북<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="경북">경북<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="전남">전남<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="경남">경남<small>아직 안 간 곳</small></button>
+    <button class="rbtn" data-name="제주">제주<small>아직 안 간 곳</small></button>
+  </div>
   <div class="panel" id="panel">
     <span class="badge" id="p-badge">첫 여행 예정 · 아직 안 간 곳</span>
     <h2 id="p-name">충주</h2>
@@ -92,6 +110,16 @@
       var badge=document.getElementById('p-badge'), btn=document.getElementById('p-link');
       if(link){ badge.textContent=pin.getAttribute('data-state')==='done'?'다녀온 곳':'여행 예정 · 아직 안 간 곳'; badge.className='badge'; btn.style.display='inline-block'; btn.href=link; btn.textContent=name+' 하이라이트 보기 →'; }
       else { badge.textContent='아직 안 간 곳'; badge.className='badge soon'; btn.style.display='none'; }
+    });
+  });
+  document.querySelectorAll('button.rbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var name=b.getAttribute('data-name');
+      document.getElementById('p-name').textContent=name;
+      document.getElementById('p-desc').textContent='아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다.';
+      var badge=document.getElementById('p-badge'), btn=document.getElementById('p-link');
+      badge.textContent='아직 안 간 곳'; badge.className='badge soon'; btn.style.display='none';
+      document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'center'});
     });
   });
 </script>
