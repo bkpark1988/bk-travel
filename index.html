@@ -3,55 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BK Travel — 전국 여행지</title>
+<title>BK Travel — 우리 가족 여행 지도</title>
 <style>
-  :root { --bg:#f7f5f0; --card:#ffffff; --ink:#263238; --sub:#607d8b; --accent:#00897b; }
+  :root { --bg:#f7f5f0; --card:#fff; --ink:#263238; --sub:#607d8b; --accent:#00897b; --accent2:#00695c; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-  header { background:linear-gradient(135deg,#00695c,#26a69a); color:#fff; padding:44px 20px 36px; text-align:center; }
+  header { background:linear-gradient(135deg,#00695c,#26a69a); color:#fff; padding:36px 20px 28px; text-align:center; }
   header h1 { font-size:2.2rem; letter-spacing:.5px; }
-  header p { opacity:.9; margin-top:6px; }
+  header p { opacity:.92; margin-top:6px; }
+  .steps { margin-top:12px; font-size:.9rem; }
   main { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
-  h2 { font-size:1.3rem; margin:8px 0 14px; color:var(--accent); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
-  .region { display:block; background:var(--card); border-radius:14px; padding:22px 16px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.06); text-decoration:none; color:var(--ink); transition:transform .15s, box-shadow .15s; }
-  a.region:hover { transform:translateY(-3px); box-shadow:0 6px 16px rgba(0,0,0,.12); }
-  .region .emoji { font-size:1.8rem; display:block; margin-bottom:8px; }
-  .region h3 { font-size:1.1rem; }
-  .region p { font-size:.85rem; color:var(--sub); margin-top:4px; }
-  .region.soon { opacity:.45; }
-  .badge { display:inline-block; font-size:.72rem; background:#e0f2f1; color:#00695c; border-radius:999px; padding:2px 10px; margin-top:8px; }
+  .mapwrap { background:linear-gradient(180deg,#e3f2fd,#e8f5e9); border-radius:20px; box-shadow:0 3px 14px rgba(0,0,0,.08); padding:10px; }
+  svg { width:100%; height:auto; display:block; }
+  .land { fill:#fff8e1; stroke:#bcaaa4; stroke-width:2; stroke-linejoin:round; }
+  .route { fill:none; stroke:var(--accent); stroke-width:3; stroke-dasharray:7 7; stroke-linecap:round; animation:dash 1.6s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset:-28; } }
+  .pin { cursor:pointer; }
+  .pin circle.dot { fill:#b0bec5; stroke:#fff; stroke-width:2.5; transition:all .2s; }
+  .pin text { font-size:15px; font-weight:700; fill:#455a64; text-anchor:middle; paint-order:stroke; stroke:rgba(255,255,255,.85); stroke-width:4; }
+  .pin.home circle.dot { fill:#ff7043; }
+  .pin.done circle.dot { fill:var(--accent); }
+  .pin.done text { fill:var(--accent2); }
+  .pin.sel circle.dot { fill:#ffb300; r:13; }
+  .pin.sel text { fill:#e65100; }
+  .pin .halo { fill:none; stroke:var(--accent); stroke-width:2; opacity:.55; }
+  .panel { margin-top:18px; background:var(--card); border-radius:16px; padding:22px; box-shadow:0 3px 12px rgba(0,0,0,.08); text-align:center; }
+  .panel h2 { font-size:1.4rem; margin-bottom:6px; }
+  .panel p { color:var(--sub); font-size:.95rem; }
+  .cta { display:inline-block; margin-top:16px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; border-radius:999px; padding:12px 32px; font-size:1.05rem; }
+  .badge { display:inline-block; background:#e0f2f1; color:var(--accent2); font-size:.8rem; font-weight:700; border-radius:999px; padding:3px 12px; margin-bottom:8px; }
   .badge.soon { background:#eceff1; color:#78909c; }
+  .legend { display:flex; gap:18px; justify-content:center; margin-top:14px; font-size:.88rem; color:var(--sub); flex-wrap:wrap; }
+  .legend span::before { content:"●"; margin-right:5px; }
+  .legend .l-home::before { color:#ff7043; } .legend .l-done::before { color:var(--accent); } .legend .l-soon::before { color:#b0bec5; }
   footer { text-align:center; color:var(--sub); font-size:.85rem; padding:24px; }
 </style>
 </head>
 <body>
 <header>
   <h1>BK Travel</h1>
-  <p>우리 가족 여행 기록 — 지역을 선택해 주세요</p>
-  <p style="margin-top:10px;font-size:.9rem;opacity:.95"><b>① 지역 선택</b> → ② 하이라이트 → ③ 일정 만들기</p>
+  <p>우리 가족 여행 지도 — 지역을 눌러 보세요</p>
+  <p class="steps"><b>① 지역 선택</b> → ② 하이라이트 → ③ 일정 만들기</p>
 </header>
 <main>
-  <h2>전국 여행지</h2>
-  <div class="grid">
-    <a class="region" href="chungju.html">
-      <span class="emoji">🏞️</span>
-      <h3>충주</h3>
-      <p>충청북도</p>
-      <span class="badge">첫 번째 여행지</span>
-    </a>
-    <div class="region soon"><span class="emoji">🏙️</span><h3>서울</h3><p>서울특별시</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">🌆</span><h3>경기</h3><p>경기도</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">⚓</span><h3>인천</h3><p>인천광역시</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">🏔️</span><h3>강원</h3><p>강원특별자치도</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">🌾</span><h3>충남</h3><p>충청남도</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">🏯</span><h3>전북</h3><p>전북특별자치도</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">🌊</span><h3>전남</h3><p>전라남도</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">⛰️</span><h3>경북</h3><p>경상북도</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">🌉</span><h3>경남</h3><p>경상남도</p><span class="badge soon">준비 중</span></div>
-    <div class="region soon"><span class="emoji">🏝️</span><h3>제주</h3><p>제주특별자치도</p><span class="badge soon">준비 중</span></div>
+  <div class="mapwrap">
+  <svg viewBox="0 0 420 540" role="img" aria-label="대한민국 여행 지도">
+    <!-- 한반도 윤곽 (단순화) -->
+    <path class="land" d="M118,58 L168,38 L228,44 L282,66 L318,104 L330,150 L322,196 L338,238 L330,292 L306,340 L272,378 L228,398 L182,392 L150,362 L128,322 L108,282 L96,238 L92,192 L100,146 L104,104 Z"/>
+    <ellipse class="land" cx="138" cy="478" rx="52" ry="24"/>
+    <!-- 수원 → 충주 점선 경로 -->
+    <path class="route" d="M158,148 Q186,150 198,182"/>
+    <!-- 핀 -->
+    <g class="pin" data-name="서울" data-desc="수도 서울. 다음 여행지로 채워 나갈 예정입니다." transform="translate(148,118)"><circle class="dot" r="10"/><text y="-16">서울</text></g>
+    <g class="pin" data-name="인천" data-desc="인천. 다음 여행지로 채워 나갈 예정입니다." transform="translate(122,132)"><circle class="dot" r="10"/><text y="-16">인천</text></g>
+    <g class="pin home" data-name="수원 (우리 집)" data-desc="우리 집, 수원 망포동. 모든 여행의 출발점입니다." transform="translate(158,148)"><circle class="dot" r="10"/><text y="30">🏠 수원</text></g>
+    <g class="pin" data-name="강원" data-desc="강원도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(248,108)"><circle class="dot" r="10"/><text y="-16">강원</text></g>
+    <g class="pin done" data-name="충주" data-desc="첫 번째 여행지. 아이와 가성비 1박 2일 코스, 하이라이트가 준비되어 있습니다." data-link="chungju.html" transform="translate(198,186)"><circle class="halo" r="19"/><circle class="dot" r="11"/><text y="-24">충주 ⭐</text></g>
+    <g class="pin" data-name="충남" data-desc="충청남도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(138,222)"><circle class="dot" r="10"/><text y="-16">충남</text></g>
+    <g class="pin" data-name="전북" data-desc="전라북도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(152,292)"><circle class="dot" r="10"/><text y="-16">전북</text></g>
+    <g class="pin" data-name="경북" data-desc="경상북도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(282,232)"><circle class="dot" r="10"/><text y="-16">경북</text></g>
+    <g class="pin" data-name="전남" data-desc="전라남도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(142,360)"><circle class="dot" r="10"/><text y="-16">전남</text></g>
+    <g class="pin" data-name="경남" data-desc="경상남도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(240,338)"><circle class="dot" r="10"/><text y="-16">경남</text></g>
+    <g class="pin" data-name="제주" data-desc="제주도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(138,478)"><circle class="dot" r="10"/><text y="-16">제주</text></g>
+  </svg>
+  </div>
+  <div class="legend"><span class="l-home">우리 집</span><span class="l-done">여행지 완성</span><span class="l-soon">준비 중</span></div>
+
+  <div class="panel" id="panel">
+    <span class="badge" id="p-badge">첫 번째 여행지</span>
+    <h2 id="p-name">충주</h2>
+    <p id="p-desc">첫 번째 여행지. 아이와 가성비 1박 2일 코스, 하이라이트가 준비되어 있습니다.</p>
+    <a class="cta" id="p-link" href="chungju.html">충주 하이라이트 보기 →</a>
   </div>
 </main>
-<footer>BK Travel · 가족과 함께 떠나는 여행</footer>
+<footer>BK Travel · 가족 여행 페이지 · 한 곳씩 채워 가는 우리 가족 여행 지도</footer>
+<script>
+  var pins=document.querySelectorAll('.pin');
+  pins.forEach(function(pin){
+    pin.addEventListener('click',function(){
+      pins.forEach(function(p){p.classList.remove('sel')});
+      pin.classList.add('sel');
+      var name=pin.getAttribute('data-name'), desc=pin.getAttribute('data-desc'), link=pin.getAttribute('data-link');
+      document.getElementById('p-name').textContent=name;
+      document.getElementById('p-desc').textContent=desc;
+      var badge=document.getElementById('p-badge'), btn=document.getElementById('p-link');
+      if(link){ badge.textContent='첫 번째 여행지'; badge.className='badge'; btn.style.display='inline-block'; btn.href=link; btn.textContent=name+' 하이라이트 보기 →'; }
+      else { badge.textContent='준비 중'; badge.className='badge soon'; btn.style.display='none'; }
+    });
+  });
+</script>
 </body>
 </html>
