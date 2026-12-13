@@ -19,7 +19,8 @@
   .region-shape.home { fill:#ff7043; }
   .region-shape.plan { fill:#ffb300; }
   .region-shape.done { fill:#26a69a; }
-  .map-label { font-size:var(--lbl,11px); fill:#546e7a; text-anchor:middle; dominant-baseline:middle; pointer-events:none; }
+  .map-label { font-size:var(--lbl,11px); fill:#546e7a; text-anchor:middle; dominant-baseline:middle; pointer-events:none; paint-order:stroke; stroke:rgba(255,255,255,.85); stroke-width:var(--lblstroke,3px); stroke-linejoin:round; }
+  .map-label.culled { display:none !important; }
   .map-label.big { font-size:var(--lblbig,18px); font-weight:800; fill:#263238; paint-order:stroke; stroke:rgba(255,255,255,.9); stroke-width:4; }
   #kmap { touch-action:none; cursor:grab; }
   #kmap .t2, #kmap .t3 { display:none; }
@@ -122,10 +123,43 @@
       var z=home.w/vb.width;
       svg.classList.toggle('z2', z>=2.0 && z<4.0);
       svg.classList.toggle('z3', z>=4.0);
-      var s=Math.pow(z,0.55);
+      var s=Math.pow(z,0.85);
       svg.style.setProperty('--lbl',(11/s)+'px');
       svg.style.setProperty('--lblbig',(18/s)+'px');
       svg.style.setProperty('--pinlbl',(15/s)+'px');
+      svg.style.setProperty('--lblstroke',(3/s)+'px');
+      cullLabels(z);
+    }
+
+    // 구 단위 이름(전주시덕진 등)은 시 이름(전주)으로 합치고 중복 라벨 제거
+    var seen={};
+    svg.querySelectorAll('.map-label').forEach(function(t){
+      var m=t.textContent.match(/^([가-힣]{2,3})시[가-힣]{1,3}$/);
+      if(m) t.textContent=m[1];
+      if(seen[t.textContent] && !t.classList.contains('big')){ t.classList.add('culled'); t.dataset.dup='1'; }
+      else seen[t.textContent]=1;
+    });
+    // 겹치는 라벨은 우선순위(큰 지역 > t1 > t2 > t3) 순으로 남기고 숨김
+    var labels=[].slice.call(svg.querySelectorAll('.map-label')).filter(function(t){return !t.dataset.dup;});
+    function prio(t){ return t.classList.contains('big')?0 : t.classList.contains('t3')?3 : t.classList.contains('t2')?2 : 1; }
+    labels.sort(function(a,b){ return prio(a)-prio(b); });
+    var cullTimer=null;
+    function cullLabels(z){
+      clearTimeout(cullTimer);
+      cullTimer=setTimeout(function(){
+        var fs=11/Math.pow(z,0.85), fsBig=18/Math.pow(z,0.85), placed=[];
+        labels.forEach(function(t){
+          var tier=prio(t);
+          var visible = tier<=1 || (tier===2 && z>=2.0) || (tier===3 && z>=4.0);
+          if(!visible){ t.classList.remove('culled'); return; }
+          var x=parseFloat(t.getAttribute('x')), y=parseFloat(t.getAttribute('y'));
+          var f=tier===0?fsBig:fs, w=t.textContent.length*f*0.95, hh=f*1.15;
+          var box={x1:x-w/2,y1:y-hh/2,x2:x+w/2,y2:y+hh/2};
+          var hit=placed.some(function(p){ return box.x1<p.x2 && box.x2>p.x1 && box.y1<p.y2 && box.y2>p.y1; });
+          t.classList.toggle('culled', hit);
+          if(!hit) placed.push(box);
+        });
+      },60);
     }
     function zoomAt(cx,cy,f){
       var r=svg.getBoundingClientRect();
@@ -156,6 +190,7 @@
     function end(e){ if(pinch && (e.pointerId===pinch.a.id||e.pointerId===pinch.b.id)){pinch=null;drag=null;}
       else if(drag && e.pointerId===drag.id) drag=null; }
     svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end);
+    apply();
     svg.addEventListener('dblclick',function(e){ zoomAt(e.clientX,e.clientY,0.55); });
   })();
 </script>
