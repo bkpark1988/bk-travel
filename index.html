@@ -60,7 +60,7 @@
 <header>
   <h1>BK Travel</h1>
   <p>우리 가족 여행 지도 — 다녀온 곳을 하나씩 색칠해요</p>
-  <p class="steps"><b>① 지역 선택</b> → ② 하이라이트 → ③ 일정 만들기</p>
+  <p class="steps"><b>① 지역 선택</b> → ② 일정 보기</p>
 </header>
 <main>
   <div class="mapwrap">
@@ -71,7 +71,7 @@
 
 
   <div class="regions">
-    <a class="rbtn plan" href="chungju.html">충주<small>여행 예정 · 하이라이트 보기</small></a>
+    <a class="rbtn plan" href="chungju.html">충주<small>여행 예정 · 일정 보기</small></a>
     <button class="rbtn" data-name="서울">서울<small>아직 안 간 곳</small></button>
     <button class="rbtn" data-name="인천">인천<small>아직 안 간 곳</small></button>
     <button class="rbtn" data-name="강원">강원<small>아직 안 간 곳</small></button>
@@ -85,8 +85,8 @@
   <div class="panel" id="panel">
     <span class="badge" id="p-badge">첫 여행 예정 · 아직 안 간 곳</span>
     <h2 id="p-name">충주</h2>
-    <p id="p-desc">첫 여행 예정지. 아직 안 간 곳이지만 아이와 가성비 1박 2일 코스 하이라이트가 준비되어 있습니다. 다녀오면 이 핀이 활성화됩니다.</p>
-    <a class="cta" id="p-link" href="chungju.html">충주 하이라이트 보기 →</a>
+    <p id="p-desc">첫 여행 예정지. 아직 안 간 곳이지만 아이와 가성비 1박 2일 일정이 사진과 함께 준비되어 있습니다. 다녀오면 이 핀이 활성화됩니다.</p>
+    <a class="cta" id="p-link" href="chungju.html">충주 일정 보기 →</a>
   </div>
 </main>
 <footer>BK Travel · 가족 여행 페이지 · 한 곳씩 채워 가는 우리 가족 여행 지도</footer>
@@ -100,7 +100,7 @@
       document.getElementById('p-name').textContent=name;
       document.getElementById('p-desc').textContent=desc;
       var badge=document.getElementById('p-badge'), btn=document.getElementById('p-link');
-      if(link){ badge.textContent=pin.getAttribute('data-state')==='done'?'다녀온 곳':'여행 예정 · 아직 안 간 곳'; badge.className='badge'; btn.style.display='inline-block'; btn.href=link; btn.textContent=name+' 하이라이트 보기 →'; }
+      if(link){ badge.textContent=pin.getAttribute('data-state')==='done'?'다녀온 곳':'여행 예정 · 아직 안 간 곳'; badge.className='badge'; btn.style.display='inline-block'; btn.href=link; btn.textContent=name+' 일정 보기 →'; }
       else { badge.textContent='아직 안 간 곳'; badge.className='badge soon'; btn.style.display='none'; }
     });
   });
