@@ -23,6 +23,8 @@
   .pin text { font-size:15px; font-weight:700; fill:#455a64; text-anchor:middle; paint-order:stroke; stroke:rgba(255,255,255,.85); stroke-width:4; }
   .pin.home circle.dot { fill:#ff7043; }
   .pin.done circle.dot { fill:var(--accent); }
+  .pin.plan circle.dot { fill:#ffb300; }
+  .pin.plan text { fill:#e65100; }
   .pin.done text { fill:var(--accent2); }
   .pin.sel circle.dot { fill:#ffb300; r:13; }
   .pin.sel text { fill:#e65100; }
@@ -35,7 +37,7 @@
   .badge.soon { background:#eceff1; color:#78909c; }
   .legend { display:flex; gap:18px; justify-content:center; margin-top:14px; font-size:.88rem; color:var(--sub); flex-wrap:wrap; }
   .legend span::before { content:"●"; margin-right:5px; }
-  .legend .l-home::before { color:#ff7043; } .legend .l-done::before { color:var(--accent); } .legend .l-soon::before { color:#b0bec5; }
+  .legend .l-home::before { color:#ff7043; } .legend .l-done::before { color:var(--accent); } .legend .l-plan::before { color:#ffb300; } .legend .l-soon::before { color:#b0bec5; }
   footer { text-align:center; color:var(--sub); font-size:.85rem; padding:24px; }
 </style>
 </head>
@@ -54,25 +56,26 @@
     <!-- 수원 → 충주 점선 경로 -->
     <path class="route" d="M96,151 Q132,150 165,176"/>
     <!-- 핀 -->
-    <g class="pin" data-name="서울" data-desc="수도 서울. 다음 여행지로 채워 나갈 예정입니다." transform="translate(92,121)"><circle class="dot" r="10"/><text y="-16">서울</text></g>
-    <g class="pin" data-name="인천" data-desc="인천. 다음 여행지로 채워 나갈 예정입니다." transform="translate(71,132)"><circle class="dot" r="10"/><text y="-16">인천</text></g>
+    <g class="pin" data-name="서울" data-desc="수도 서울. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(92,121)"><circle class="dot" r="10"/><text y="-16">서울</text></g>
+    <g class="pin" data-name="인천" data-desc="인천. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(71,132)"><circle class="dot" r="10"/><text y="-16">인천</text></g>
     <g class="pin home" data-name="수원 (우리 집)" data-desc="우리 집, 수원 망포동. 모든 여행의 출발점입니다." transform="translate(96,151)"><circle class="dot" r="10"/><text y="30">🏠 수원</text></g>
-    <g class="pin" data-name="강원" data-desc="강원도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(166,90)"><circle class="dot" r="10"/><text y="-16">강원</text></g>
-    <g class="pin done" data-name="충주" data-desc="첫 번째 여행지. 아이와 가성비 1박 2일 코스, 하이라이트가 준비되어 있습니다." data-link="chungju.html" transform="translate(165,176)"><circle class="halo" r="19"/><circle class="dot" r="11"/><text y="-24">충주 ⭐</text></g>
-    <g class="pin" data-name="충남" data-desc="충청남도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(82,212)"><circle class="dot" r="10"/><text y="-16">충남</text></g>
-    <g class="pin" data-name="전북" data-desc="전라북도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(105,288)"><circle class="dot" r="10"/><text y="-16">전북</text></g>
-    <g class="pin" data-name="경북" data-desc="경상북도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(225,216)"><circle class="dot" r="10"/><text y="-16">경북</text></g>
-    <g class="pin" data-name="전남" data-desc="전라남도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(82,350)"><circle class="dot" r="10"/><text y="-16">전남</text></g>
-    <g class="pin" data-name="경남" data-desc="경상남도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(189,332)"><circle class="dot" r="10"/><text y="-16">경남</text></g>
-    <g class="pin" data-name="제주" data-desc="제주도. 다음 여행지로 채워 나갈 예정입니다." transform="translate(60,519)"><circle class="dot" r="10"/><text y="-16">제주</text></g>
+    <g class="pin" data-name="강원" data-desc="강원도. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(166,90)"><circle class="dot" r="10"/><text y="-16">강원</text></g>
+    <g class="pin plan" data-name="충주" data-state="plan" data-desc="첫 여행 예정지. 아직 안 간 곳이지만 아이와 가성비 1박 2일 코스 하이라이트가 준비되어 있습니다. 다녀오면 이 핀이 활성화됩니다." data-link="chungju.html" transform="translate(165,176)"><circle class="halo" r="19"/><circle class="dot" r="11"/><text y="-24">충주</text></g>
+    <g class="pin" data-name="충남" data-desc="충청남도. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(82,212)"><circle class="dot" r="10"/><text y="-16">충남</text></g>
+    <g class="pin" data-name="전북" data-desc="전라북도. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(105,288)"><circle class="dot" r="10"/><text y="-16">전북</text></g>
+    <g class="pin" data-name="경북" data-desc="경상북도. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(225,216)"><circle class="dot" r="10"/><text y="-16">경북</text></g>
+    <g class="pin" data-name="전남" data-desc="전라남도. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(82,350)"><circle class="dot" r="10"/><text y="-16">전남</text></g>
+    <g class="pin" data-name="경남" data-desc="경상남도. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(189,332)"><circle class="dot" r="10"/><text y="-16">경남</text></g>
+    <g class="pin" data-name="제주" data-desc="제주도. 아직 안 간 곳입니다. 여행을 다녀오면 하나씩 활성화됩니다." transform="translate(60,519)"><circle class="dot" r="10"/><text y="-16">제주</text></g>
   </svg>
   </div>
-  <div class="legend"><span class="l-home">우리 집</span><span class="l-done">여행지 완성</span><span class="l-soon">준비 중</span></div>
+  <div class="legend"><span class="l-home">우리 집</span><span class="l-done">다녀온 곳</span><span class="l-plan">여행 예정</span><span class="l-soon">아직 안 간 곳</span></div>
+  <p style="text-align:center;margin-top:10px;font-weight:700;color:var(--accent2)">🗺️ 다녀온 곳 <span id="visited-count">0</span>곳 · 하나씩 채워 가는 중</p>
 
   <div class="panel" id="panel">
-    <span class="badge" id="p-badge">첫 번째 여행지</span>
+    <span class="badge" id="p-badge">첫 여행 예정 · 아직 안 간 곳</span>
     <h2 id="p-name">충주</h2>
-    <p id="p-desc">첫 번째 여행지. 아이와 가성비 1박 2일 코스, 하이라이트가 준비되어 있습니다.</p>
+    <p id="p-desc">첫 여행 예정지. 아직 안 간 곳이지만 아이와 가성비 1박 2일 코스 하이라이트가 준비되어 있습니다. 다녀오면 이 핀이 활성화됩니다.</p>
     <a class="cta" id="p-link" href="chungju.html">충주 하이라이트 보기 →</a>
   </div>
 </main>
@@ -87,8 +90,8 @@
       document.getElementById('p-name').textContent=name;
       document.getElementById('p-desc').textContent=desc;
       var badge=document.getElementById('p-badge'), btn=document.getElementById('p-link');
-      if(link){ badge.textContent='첫 번째 여행지'; badge.className='badge'; btn.style.display='inline-block'; btn.href=link; btn.textContent=name+' 하이라이트 보기 →'; }
-      else { badge.textContent='준비 중'; badge.className='badge soon'; btn.style.display='none'; }
+      if(link){ badge.textContent=pin.getAttribute('data-state')==='done'?'다녀온 곳':'여행 예정 · 아직 안 간 곳'; badge.className='badge'; btn.style.display='inline-block'; btn.href=link; btn.textContent=name+' 하이라이트 보기 →'; }
+      else { badge.textContent='아직 안 간 곳'; badge.className='badge soon'; btn.style.display='none'; }
     });
   });
 </script>
