@@ -119,7 +119,11 @@
   (function(){
     var svg=document.getElementById('kmap'); if(!svg) return;
     var vb=svg.viewBox.baseVal, home={x:vb.x,y:vb.y,w:vb.width,h:vb.height};
-    function apply(){ svg.setAttribute('viewBox', vb.x+' '+vb.y+' '+vb.width+' '+vb.height);
+    function apply(){
+      // 지도 밖(바다)으로 못 나가게 이동 범위 제한
+      vb.x=Math.min(home.x+home.w-vb.width, Math.max(home.x, vb.x));
+      vb.y=Math.min(home.y+home.h-vb.height, Math.max(home.y, vb.y));
+      svg.setAttribute('viewBox', vb.x+' '+vb.y+' '+vb.width+' '+vb.height);
       var z=home.w/vb.width;
       svg.classList.toggle('z2', z>=2.0 && z<4.0);
       svg.classList.toggle('z3', z>=4.0);
