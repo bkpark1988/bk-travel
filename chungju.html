@@ -5,51 +5,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BK Travel — 충주 일정</title>
 <style>
-  :root { --bg:#f7f5f0; --card:#fff; --ink:#263238; --sub:#607d8b; --accent:#00897b; --accent2:#00695c; }
+  :root { --bg:#f6f1e7; --paper:#fffdf8; --card:#ffffff; --ink:#22312f; --sub:#687773; --teal:#0d6e63; --teal-dark:#084f47; --sunset:#e07a3f; --sand:#efe3cf; --line:#d8e2dc; --shadow:0 14px 36px rgba(34,49,47,.10); }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-  .hero { position:relative; color:#fff; text-align:center; overflow:hidden; }
-  .hero img.bg { width:100%; height:340px; object-fit:cover; display:block; }
-  .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,60,50,.25),rgba(0,60,50,.72)); }
-  .hero .inner { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:24px 20px; }
-  .hero h1 { font-size:2.2rem; text-shadow:0 2px 10px rgba(0,0,0,.4); }
-  .hero .lead { margin:10px auto 0; max-width:640px; text-shadow:0 1px 6px rgba(0,0,0,.5); }
-  .hero .steps { margin-top:14px; font-size:.92rem; }
-  .hero .back { color:#fff; text-decoration:underline; font-size:.9rem; margin-top:10px; }
-  main { max-width:900px; margin:0 auto; padding:24px 16px 48px; }
-  h2 { font-size:1.35rem; margin:34px 0 14px; color:var(--accent2); }
-  .note { font-size:.92rem; color:var(--sub); margin-bottom:14px; }
-  .stop { display:flex; gap:12px; margin-bottom:16px; }
-  .stop .time { flex:0 0 52px; font-weight:800; color:var(--accent); padding-top:14px; text-align:right; }
-  .stop .card { flex:1; background:var(--card); border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.07); }
+  html { scroll-behavior:smooth; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:radial-gradient(circle at top left,#fff8ea 0,#f6f1e7 42%,#eef4ef 100%); color:var(--ink); line-height:1.65; }
+  .topbar { position:sticky; top:0; z-index:20; background:rgba(8,79,71,.94); backdrop-filter:blur(10px); color:#fff; display:flex; align-items:center; gap:14px; padding:11px 16px; }
+  .topbar a { color:#fff; text-decoration:none; font-weight:800; }
+  .topbar .home { background:#fff; color:var(--teal-dark); border-radius:999px; padding:6px 15px; }
+  .topbar .title { font-weight:800; letter-spacing:-.02em; }
+  .hero { position:relative; min-height:620px; color:#fff; overflow:hidden; display:flex; align-items:flex-end; }
+  .hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(4,43,39,.08) 0%,rgba(4,43,39,.28) 42%,rgba(4,43,39,.88) 100%); }
+  .hero .inner { position:relative; width:min(980px,100%); margin:0 auto; padding:110px 20px 44px; }
+  .eyebrow { display:inline-block; padding:5px 12px; border:1px solid rgba(255,255,255,.55); border-radius:999px; background:rgba(255,255,255,.14); backdrop-filter:blur(8px); font-size:.82rem; font-weight:800; letter-spacing:.08em; }
+  .hero h1 { margin-top:16px; font-family:Georgia,"Noto Serif KR",serif; font-size:clamp(2.7rem,8vw,5.4rem); line-height:1.05; letter-spacing:-.045em; text-shadow:0 4px 24px rgba(0,0,0,.35); }
+  .hero .lead { margin-top:16px; max-width:650px; font-size:1.05rem; color:rgba(255,255,255,.92); }
+  .meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .meta span { padding:7px 13px; border-radius:999px; background:rgba(255,255,255,.92); color:var(--teal-dark); font-size:.88rem; font-weight:800; }
+  .hero-nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .hero-nav a { padding:10px 18px; border-radius:999px; background:var(--sunset); color:#fff; text-decoration:none; font-weight:900; box-shadow:0 10px 24px rgba(0,0,0,.22); }
+  .hero-nav a:nth-child(2) { background:#fff; color:var(--teal-dark); }
+  .hero-nav a:nth-child(3) { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.55); backdrop-filter:blur(8px); }
+  main { width:min(980px,100%); margin:0 auto; padding:34px 16px 56px; }
+  .section-kicker { color:var(--sunset); font-size:.82rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+  h2 { font-family:Georgia,"Noto Serif KR",serif; font-size:clamp(1.65rem,4vw,2.25rem); line-height:1.25; letter-spacing:-.035em; margin:8px 0 18px; color:var(--teal-dark); }
+  .route-card { background:rgba(255,253,248,.92); border:1px solid rgba(13,110,99,.12); border-radius:28px; padding:24px; box-shadow:var(--shadow); }
+  .route { display:flex; gap:0; overflow-x:auto; padding:8px 2px 14px; scrollbar-width:thin; }
+  .route-stop { position:relative; flex:0 0 128px; text-align:center; padding:0 8px; }
+  .route-stop:not(:last-child)::after { content:""; position:absolute; top:34px; left:calc(50% + 38px); width:calc(100% - 76px); border-top:3px dotted #9fc4ba; }
+  .route-stop img,.route-stop .route-icon { position:relative; z-index:1; width:68px; height:68px; margin:0 auto 9px; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 8px 20px rgba(34,49,47,.18); background:var(--sand); }
+  .route-stop .route-icon { display:flex; align-items:center; justify-content:center; font-size:1.7rem; }
+  .route-stop b { display:block; font-size:.92rem; line-height:1.35; }
+  .route-stop span { display:block; margin-top:3px; color:var(--sub); font-size:.78rem; }
+  .diary-note { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+  .diary-note div { background:#eef6f1; border-radius:18px; padding:15px; }
+  .diary-note b { color:var(--teal-dark); }
+  .diary-note p { color:var(--sub); font-size:.9rem; }
+  .day { margin-top:52px; scroll-margin-top:76px; }
+  .day-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px; }
+  .day-head h2 { margin-bottom:0; }
+  .day-badge { flex:0 0 auto; padding:7px 14px; border-radius:999px; background:var(--teal); color:#fff; font-weight:900; }
+  .day.day2 .day-badge { background:var(--sunset); }
+  .timeline { position:relative; }
+  .timeline::before { content:""; position:absolute; top:12px; bottom:12px; left:39px; width:3px; border-radius:99px; background:linear-gradient(var(--teal),#b9d6cd); }
+  .day2 .timeline::before { background:linear-gradient(var(--sunset),#f0c9a8); }
+  .stop { position:relative; display:grid; grid-template-columns:80px 1fr; gap:18px; margin-bottom:20px; }
+  .stop .time { position:relative; z-index:1; align-self:start; margin-top:18px; padding:7px 0; border-radius:999px; background:var(--paper); border:2px solid var(--teal); color:var(--teal-dark); text-align:center; font-weight:900; box-shadow:0 6px 16px rgba(34,49,47,.08); }
+  .day2 .stop .time { border-color:var(--sunset); color:#9a4a1d; }
+  .stop .card { overflow:hidden; background:var(--card); border:1px solid rgba(13,110,99,.08); border-radius:26px; box-shadow:var(--shadow); }
   .photo { position:relative; }
-  .photo img { width:100%; height:240px; object-fit:cover; display:block; }
-  .body { padding:14px 16px 16px; }
-  .body h3 { font-size:1.08rem; margin-bottom:4px; }
-  .body p { font-size:.93rem; color:var(--sub); }
-  .chips { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
-  .chip { font-size:.78rem; background:#e0f2f1; color:var(--accent2); border-radius:999px; padding:2px 10px; font-weight:600; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:14px; }
-  .spot { background:var(--card); border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.07); }
-  .spot .photo img { height:170px; }
-  .rank { position:absolute; top:10px; left:10px; background:var(--accent); color:#fff; font-weight:800; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; }
-  .box { background:var(--card); border-radius:16px; padding:18px 20px; box-shadow:0 2px 10px rgba(0,0,0,.07); }
+  .photo img { width:100%; height:300px; object-fit:cover; display:block; }
+  .body { padding:19px 21px 21px; }
+  .body h3 { font-size:1.22rem; line-height:1.35; letter-spacing:-.025em; margin-bottom:5px; }
+  .body p { color:var(--sub); font-size:.96rem; }
+  .chips { margin-top:13px; display:flex; flex-wrap:wrap; gap:7px; }
+  .chip { font-size:.79rem; background:#e7f2ee; color:var(--teal-dark); border-radius:999px; padding:4px 11px; font-weight:800; }
+  .srclink { display:inline-block; margin-top:14px; font-size:.86rem; font-weight:900; color:var(--teal-dark); text-decoration:none; border:1.5px solid #9fc4ba; border-radius:999px; padding:6px 15px; background:#fbfefd; }
+  .stop.meal .card { background:linear-gradient(135deg,#fff8ec,#fff); border-color:#f2cf9f; }
+  .stop.meal .chip { background:#fdebd2; color:#8a4b16; }
+  .stop.night .card { background:#173f3a; color:#fff; }
+  .stop.night .body p { color:rgba(255,255,255,.78); }
+  .stop.night .chip { background:rgba(255,255,255,.14); color:#fff; }
+  .stop.night .srclink { background:transparent; color:#fff; border-color:rgba(255,255,255,.55); }
+  .info-wrap { margin-top:54px; }
+  details.info { margin-bottom:14px; overflow:hidden; background:rgba(255,253,248,.96); border:1px solid rgba(13,110,99,.12); border-radius:24px; box-shadow:0 10px 28px rgba(34,49,47,.07); scroll-margin-top:76px; }
+  details.info summary { cursor:pointer; list-style:none; padding:20px 22px; font-family:Georgia,"Noto Serif KR",serif; font-size:1.28rem; font-weight:800; color:var(--teal-dark); }
+  details.info summary::-webkit-details-marker { display:none; }
+  details.info summary::after { content:"+"; float:right; color:var(--sunset); font-family:sans-serif; font-size:1.5rem; line-height:1; }
+  details.info[open] summary::after { content:"−"; }
+  .info-body { padding:0 22px 22px; }
+  .box { background:#fff; border-radius:18px; padding:8px 18px; border:1px solid #edf1ee; }
   table { width:100%; border-collapse:collapse; font-size:.94rem; }
-  th, td { padding:9px 8px; border-bottom:1px solid #eceff1; text-align:left; }
-  th { color:var(--accent); white-space:nowrap; width:110px; }
-  tr:last-child td, tr:last-child th { border-bottom:none; }
-  .zones { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:14px; }
-  .zone { background:var(--card); border-radius:16px; padding:16px 18px; box-shadow:0 2px 10px rgba(0,0,0,.07); }
+  th,td { padding:11px 8px; border-bottom:1px solid #eceff1; text-align:left; }
+  th { color:var(--teal); white-space:nowrap; width:110px; }
+  tr:last-child td,tr:last-child th { border-bottom:none; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(245px,1fr)); gap:14px; }
+  .spot { background:#fff; border-radius:20px; overflow:hidden; border:1px solid #edf1ee; }
+  .spot .photo img { height:175px; }
+  .rank { position:absolute; top:10px; left:10px; background:var(--teal); color:#fff; font-weight:900; border-radius:50%; width:31px; height:31px; display:flex; align-items:center; justify-content:center; }
+  .zones { display:grid; grid-template-columns:repeat(auto-fill,minmax(245px,1fr)); gap:14px; }
+  .zone { background:#fff; border-radius:20px; padding:17px 18px; border:1px solid #edf1ee; }
   .zone h3 { font-size:1rem; margin-bottom:4px; }
   .zone p { font-size:.92rem; color:var(--sub); }
-  .price { margin-top:8px; font-weight:700; color:var(--accent); }
-  .topbar { position:sticky; top:0; z-index:10; background:rgba(0,105,92,.96); color:#fff; display:flex; align-items:center; gap:14px; padding:12px 16px; }
-  .topbar a { color:#fff; text-decoration:none; font-weight:700; }
-  .topbar .home { background:#fff; color:var(--accent2); border-radius:999px; padding:6px 16px; }
-  .topbar .title { font-weight:700; }
-  .srclink { display:inline-block; margin-top:10px; font-size:.85rem; font-weight:700; color:var(--accent2); text-decoration:none; border:1.5px solid var(--accent); border-radius:999px; padding:4px 14px; }
-  .photo a { display:block; }
-  footer { text-align:center; color:var(--sub); font-size:.85rem; padding:24px; }
+  .price { margin-top:8px; font-weight:900; color:var(--teal); }
+  .note { font-size:.92rem; color:var(--sub); margin-top:14px; }
+  footer { text-align:center; color:var(--sub); font-size:.86rem; padding:28px 20px 40px; }
+  @media (max-width:640px) {
+    .hero { min-height:560px; }
+    .hero .inner { padding:90px 18px 34px; }
+    main { padding:26px 12px 44px; }
+    .route-card { padding:19px 14px; border-radius:24px; }
+    .diary-note { grid-template-columns:1fr; }
+    .stop { grid-template-columns:62px 1fr; gap:10px; }
+    .timeline::before { left:30px; }
+    .stop .time { font-size:.86rem; }
+    .photo img { height:225px; }
+    .body { padding:16px; }
+    .day-head { align-items:flex-start; flex-direction:column; gap:8px; }
+  }
 </style>
 </head>
 <body>
@@ -58,59 +111,85 @@
   <img class="bg" src="https://img.thetravelnews.co.kr/2026/08/chungju-agobong-lake-islets-view.png" alt="충주 악어봉에서 본 충주호">
   <div class="shade"></div>
   <div class="inner">
-    <h1>충주 1박 2일 일정</h1>
-    <p class="lead">아이와 함께하기 좋은 가성비 가족 여행. 무료 놀이터·수족관부터 왕의 온천 수안보까지, 사진 보면서 그대로 따라가는 코스입니다. 수원 자가용 약 1시간 30분~2시간.</p>
-    <p class="steps">① 지역 선택 → <b>② 충주 일정</b></p>
-    <a class="back" href="index.html">← 전국 여행 지도</a>
+    <span class="eyebrow">BK TRAVEL · FAMILY GUIDE</span>
+    <h1>충주 1박 2일</h1>
+    <p class="lead">아이들과 천천히 즐기는 충주 여행. 수족관과 시장, 호수 야경을 지나 수안보 온천에서 하루를 마무리합니다.</p>
+    <div class="meta"><span>4인 가족</span><span>수원 출발 약 1시간 30분~2시간</span><span>예상 37만~42만 원</span></div>
+    <nav class="hero-nav"><a href="#day1">1일차 보기</a><a href="#day2">2일차 보기</a><a href="#travel-info">여행 정보</a></nav>
   </div>
 </header>
 <main>
-  <h2>가는 길 — IC 정보</h2>
-  <div class="box"><table>
-    <tr><th>수원 출발</th><td>영동고속도로 → 여주JC → 중부내륙고속도로 (약 1시간 30분~2시간)</td></tr>
-    <tr><th>북충주IC</th><td>중앙탑 · 탄금대 · 탄금공원(아쿠아리움·나무숲놀이터) · 시내 방면 — 82번 지방도(탄금대로)</td></tr>
-    <tr><th>충주IC</th><td>수안보온천 · 월악산 방면 — 3번 국도</td></tr>
-    <tr><th>동충주IC</th><td>충주호 · 제천(청풍호) 방면 — 평택제천고속도로</td></tr>
-  </table></div>
+  <section class="route-card" aria-label="충주 여행 동선">
+    <div class="section-kicker">Route at a glance</div>
+    <h2>한눈에 보는 동선</h2>
+    <div class="route">
+      <div class="route-stop"><div class="route-icon">🏠</div><b>수원</b><span>출발</span></div>
+      <div class="route-stop"><img src="https://image.inews24.com/v1/2a7b6eacf2b31e.jpg" alt="충주아쿠아리움"><b>탄금공원</b><span>아쿠아리움·놀이터</span></div>
+      <div class="route-stop"><div class="route-icon">🥟</div><b>무학시장</b><span>점심·시장 구경</span></div>
+      <div class="route-stop"><img src="https://img8.yna.co.kr/etc/inner/KR/2021/01/15/AKR20210115038500064_01_i_P4.jpg" alt="탄금호무지개길"><b>중앙탑·무지개길</b><span>노을·야경</span></div>
+      <div class="route-stop"><img src="https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=36678b80-e1b0-493e-b37e-9d5dcf0c829a" alt="수안보온천"><b>수안보온천</b><span>숙박·온천</span></div>
+      <div class="route-stop"><img src="https://img.thetravelnews.co.kr/2026/07/chungju-sujupalbong-bridge-walk.png" alt="수주팔봉"><b>수주팔봉</b><span>출렁다리</span></div>
+      <div class="route-stop"><img src="https://tong.visitkorea.or.kr/cms/resource/99/2511399_image2_1.jpg" alt="청풍호 관광모노레일"><b>청풍호</b><span>모노레일</span></div>
+      <div class="route-stop"><div class="route-icon">🏠</div><b>수원</b><span>도착</span></div>
+    </div>
+    <div class="diary-note">
+      <div><b>가기 전</b><p>일정과 비용을 한눈에 확인합니다.</p></div>
+      <div><b>여행 중</b><p>사진과 짧은 메모를 남깁니다.</p></div>
+      <div><b>다녀온 뒤</b><p>계획이 가족의 추억 기록으로 바뀝니다.</p></div>
+    </div>
+  </section>
 
-  <h2>1일차 — 충주 시내권 + 수안보 온천</h2>
+  <section class="day day1" id="day1">
+    <div class="day-head"><div><div class="section-kicker">Day 1</div><h2>충주 시내에서 수안보까지</h2></div><span class="day-badge">아쿠아리움 · 시장 · 온천</span></div>
+    <div class="timeline">
   
-  <article class="stop"><div class="time">09:00</div><div class="card"><div class="body"><h3>수원 출발</h3><p>중부내륙고속도로 이용, 충주까지 약 1시간 30분~2시간. 판교역 KTX-이음이면 약 1시간 5분.</p><div class="chips"><span class="chip">교통 약 30,000원</span></div></div></div></article><article class="stop"><div class="time">10:40</div><div class="card"><div class="photo"><img src="https://image.inews24.com/v1/2a7b6eacf2b31e.jpg" alt="충주아쿠아리움" loading="lazy"></div><div class="body"><h3>충주아쿠아리움</h3><p>탄금공원 안 민물고기 수족관, 충주 명소 검색량 1위. 철갑상어 등 민물 생태를 가까이서 봅니다. 숲놀이터와 같은 공원이라 한 번에 묶입니다.</p><div class="chips"><span class="chip">관람료 무료 (2026년 12월 31일까지)</span><span class="chip">2027년부터 유료 예정 · 성인 5,000원</span><span class="chip">10:00~18:00 · 월요일 휴관</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2df7aa2f-dd95-4042-a780-46956ce4f0a7" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">12:00</div><div class="card"><div class="body"><h3>점심 — 무학시장 전통시장 구경 + 시장 먹거리</h3><p>시장 안 유명 먹거리를 이것저것 골라 점심을 먹고, 대성야채만두도 함께 맛봅니다.</p><div class="chips"><span class="chip">4인 약 50,000원</span><span class="chip">시장 주차장 이용</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=1f390d1d-6f63-4c6b-8b53-737dc3e1a0b2" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">13:30</div><div class="card"><div class="photo"><img src="https://cdn.ccdailynews.com/news/photo/202603/2401547_837995_2024.jpg" alt="탄금공원 나무숲놀이터" loading="lazy"></div><div class="body"><h3>탄금공원 나무숲놀이터</h3><p>30m 넘는 나무를 그대로 살린 자연형 놀이터. 트리하우스·출렁다리·그물 어드벤처에 2026년 3월 무지개 미끄럼틀이 새로 생겼습니다.</p><div class="chips"><span class="chip">무료</span><span class="chip">10:00~17:00 · 월요일 휴무</span><span class="chip">미끄럼틀 키 120cm 이상</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=a79606eb-a52c-4f7e-b2c3-b79df3ac982d" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">15:40</div><div class="card"><div class="photo"><img src="https://cdn.welfarehello.com/naver-blog/production/cbkb21/2024-03/223394886565/cbkb21_223394886565_0.jpg" alt="국립충주기상과학관" loading="lazy"></div><div class="body"><h3>국립충주기상과학관</h3><p>구름 만들기, 비·눈·태풍의 원리를 직접 체험하는 기상청 과학관. 유아 전용 체험관과 주말 가족 체험교육이 있습니다.</p><div class="chips"><span class="chip">어른 2,000원 · 어린이 1,000원</span><span class="chip">6세 이하 무료</span><span class="chip">10:00~17:30 · 월요일 휴관</span></div><a class="srclink" href="https://science.kma.go.kr/chungju/" target="_blank" rel="noopener">자세히 보기 → 국립충주기상과학관 공식</a></div></div></article><article class="stop"><div class="time">17:30</div><div class="card"><div class="photo"><img src="https://korplaylist.com/images/generated/unique/chungbuk-main-photo-chungbuk-chungju-jungangtap-tangeumho-rainbow-walk-20260818.jpg?v=db1a6960967b" alt="중앙탑사적공원" loading="lazy"></div><div class="body"><h3>중앙탑사적공원</h3><p>국보 6호 탑평리 칠층석탑이 서 있는 공원. 넓은 잔디밭이라 아이들 뛰어놀기 좋고, 바로 옆 탄금호무지개길과 연결됩니다.</p><div class="chips"><span class="chip">무료 · 상시 개방</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=685173e1-eefb-4289-909f-c51a668bf3b6" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">19:00</div><div class="card"><div class="photo"><img src="https://img8.yna.co.kr/etc/inner/KR/2021/01/15/AKR20210115038500064_01_i_P4.jpg" alt="탄금호무지개길 야경" loading="lazy"></div><div class="body"><h3>탄금호무지개길 야경</h3><p>탄금호 위 부유식 다리에 조명이 켜지면 호수에 빛이 반사되는 야경 명소. 한국관광 100선 선정, 해 진 뒤가 본모습입니다.</p><div class="chips"><span class="chip">무료</span><span class="chip">전 구간 약 1시간</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=17eefcd0-a27d-4352-9a86-eaffb2388ab2" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">20:30</div><div class="card"><div class="photo"><img src="https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=36678b80-e1b0-493e-b37e-9d5dcf0c829a" alt="수안보온천 족욕길" loading="lazy"></div><div class="body"><h3>수안보온천 체크인 · 온천욕</h3><p>태조 이성계와 숙종이 찾았다는 왕의 온천. 지하 250m에서 솟는 53℃ 약알칼리성 천연 온천수, 무료 족욕길도 있습니다.</p><div class="chips"><span class="chip">숙박 약 100,000~150,000원</span><span class="chip">족욕 무료</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=8442e76c-13b1-431e-a2ba-7e673a7e2f78" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article>
+  <article class="stop"><div class="time">09:00</div><div class="card"><div class="body"><h3>수원 출발</h3><p>중부내륙고속도로 이용, 충주까지 약 1시간 30분~2시간. 판교역 KTX-이음이면 약 1시간 5분.</p><div class="chips"><span class="chip">교통 약 30,000원</span></div></div></div></article><article class="stop"><div class="time">10:40</div><div class="card"><div class="photo"><img src="https://image.inews24.com/v1/2a7b6eacf2b31e.jpg" alt="충주아쿠아리움" loading="lazy"></div><div class="body"><h3>충주아쿠아리움</h3><p>탄금공원 안 민물고기 수족관, 충주 명소 검색량 1위. 철갑상어 등 민물 생태를 가까이서 봅니다. 숲놀이터와 같은 공원이라 한 번에 묶입니다.</p><div class="chips"><span class="chip">관람료 무료 (2026년 12월 31일까지)</span><span class="chip">2027년부터 유료 예정 · 성인 5,000원</span><span class="chip">10:00~18:00 · 월요일 휴관</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2df7aa2f-dd95-4042-a780-46956ce4f0a7" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop meal"><div class="time">12:00</div><div class="card"><div class="body"><h3>점심 — 무학시장 전통시장 구경 + 시장 먹거리</h3><p>시장 안 유명 먹거리를 이것저것 골라 점심을 먹고, 대성야채만두도 함께 맛봅니다.</p><div class="chips"><span class="chip">4인 약 50,000원</span><span class="chip">시장 주차장 이용</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=1f390d1d-6f63-4c6b-8b53-737dc3e1a0b2" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">13:30</div><div class="card"><div class="photo"><img src="https://cdn.ccdailynews.com/news/photo/202603/2401547_837995_2024.jpg" alt="탄금공원 나무숲놀이터" loading="lazy"></div><div class="body"><h3>탄금공원 나무숲놀이터</h3><p>30m 넘는 나무를 그대로 살린 자연형 놀이터. 트리하우스·출렁다리·그물 어드벤처에 2026년 3월 무지개 미끄럼틀이 새로 생겼습니다.</p><div class="chips"><span class="chip">무료</span><span class="chip">10:00~17:00 · 월요일 휴무</span><span class="chip">미끄럼틀 키 120cm 이상</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=a79606eb-a52c-4f7e-b2c3-b79df3ac982d" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">15:40</div><div class="card"><div class="photo"><img src="https://cdn.welfarehello.com/naver-blog/production/cbkb21/2024-03/223394886565/cbkb21_223394886565_0.jpg" alt="국립충주기상과학관" loading="lazy"></div><div class="body"><h3>국립충주기상과학관</h3><p>구름 만들기, 비·눈·태풍의 원리를 직접 체험하는 기상청 과학관. 유아 전용 체험관과 주말 가족 체험교육이 있습니다.</p><div class="chips"><span class="chip">어른 2,000원 · 어린이 1,000원</span><span class="chip">6세 이하 무료</span><span class="chip">10:00~17:30 · 월요일 휴관</span></div><a class="srclink" href="https://science.kma.go.kr/chungju/" target="_blank" rel="noopener">자세히 보기 → 국립충주기상과학관 공식</a></div></div></article><article class="stop"><div class="time">17:30</div><div class="card"><div class="photo"><img src="https://korplaylist.com/images/generated/unique/chungbuk-main-photo-chungbuk-chungju-jungangtap-tangeumho-rainbow-walk-20260818.jpg?v=db1a6960967b" alt="중앙탑사적공원" loading="lazy"></div><div class="body"><h3>중앙탑사적공원</h3><p>국보 6호 탑평리 칠층석탑이 서 있는 공원. 넓은 잔디밭이라 아이들 뛰어놀기 좋고, 바로 옆 탄금호무지개길과 연결됩니다.</p><div class="chips"><span class="chip">무료 · 상시 개방</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=685173e1-eefb-4289-909f-c51a668bf3b6" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">19:00</div><div class="card"><div class="photo"><img src="https://img8.yna.co.kr/etc/inner/KR/2021/01/15/AKR20210115038500064_01_i_P4.jpg" alt="탄금호무지개길 야경" loading="lazy"></div><div class="body"><h3>탄금호무지개길 야경</h3><p>탄금호 위 부유식 다리에 조명이 켜지면 호수에 빛이 반사되는 야경 명소. 한국관광 100선 선정, 해 진 뒤가 본모습입니다.</p><div class="chips"><span class="chip">무료</span><span class="chip">전 구간 약 1시간</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=17eefcd0-a27d-4352-9a86-eaffb2388ab2" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop night"><div class="time">20:30</div><div class="card"><div class="photo"><img src="https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=36678b80-e1b0-493e-b37e-9d5dcf0c829a" alt="수안보온천 족욕길" loading="lazy"></div><div class="body"><h3>수안보온천 체크인 · 온천욕</h3><p>태조 이성계와 숙종이 찾았다는 왕의 온천. 지하 250m에서 솟는 53℃ 약알칼리성 천연 온천수, 무료 족욕길도 있습니다.</p><div class="chips"><span class="chip">숙박 약 100,000~150,000원</span><span class="chip">족욕 무료</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=8442e76c-13b1-431e-a2ba-7e673a7e2f78" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article>
 
-  <h2>2일차 — 충주호 → 제천 청풍호</h2>
-  <article class="stop"><div class="time">08:30</div><div class="card"><div class="body"><h3>조식 후 체크아웃</h3><p>수안보 꿩요리 거리 또는 숙소 인근에서 아침.</p><div class="chips"><span class="chip">4인 약 40,000원</span></div></div></div></article><article class="stop"><div class="time">09:30</div><div class="card"><div class="photo"><img src="https://img.thetravelnews.co.kr/2026/07/chungju-sujupalbong-bridge-walk.png" alt="수주팔봉 출렁다리" loading="lazy"></div><div class="body"><h3>수주팔봉</h3><p>달천 위 여덟 봉우리와 112m 출렁다리. 칼바위 능선과 강이 어우러져 사진 명소로 꼽힙니다.</p><div class="chips"><span class="chip">무료</span><span class="chip">출렁다리 동절기 09:00~17:00</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6a052065-1151-40c2-bafa-1d820f995158" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">11:00</div><div class="card"><div class="photo"><img src="https://file2.nocutnews.co.kr/newsroom/image/2026/05/04/202605041659367281_0.jpg" alt="충주자연생태체험관" loading="lazy"></div><div class="body"><h3>충주자연생태체험관</h3><p>충주호 옆 생태 전시관. 살아있는 동물 체험과 환경교육 프로그램, 옆 용교생태공원은 상시 개방이라 산책까지 이어집니다.</p><div class="chips"><span class="chip">어른 2,000원 · 어린이 500원</span><span class="chip">미취학 무료</span><span class="chip">10:00~18:00 · 월요일 휴관</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=8a6e7ebc-e526-47a3-954c-d35844a21cd7" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">12:30</div><div class="card"><div class="body"><h3>점심 — 충주호 송어비빔회</h3><p>호반 드라이브하며 충주호 쪽으로 이동, 송어비빔회 또는 산채정식.</p><div class="chips"><span class="chip">4인 약 60,000원</span></div></div></div></article><article class="stop"><div class="time">14:00</div><div class="card"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/99/2511399_image2_1.jpg" alt="청풍호 관광모노레일" loading="lazy"></div><div class="body"><h3>청풍호 관광모노레일 · 비봉산</h3><p>모노레일을 타고 비봉산 전망대에 오르면 청풍호가 한눈에 펼쳐집니다. 충주에서 제천으로 넘어가는 확장 코스, 주말에는 오전 시간대가 좋습니다.</p><div class="chips"><span class="chip">충주 → 제천 이동</span><span class="chip">호수 전망</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=b9d03d6a-83f6-4772-9a3f-52fe7ef36bbd&big_area=33" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">16:00</div><div class="card"><div class="body"><h3>귀가 출발</h3><p>충주 사과빵·사과한과 기념품 구입 후 출발.</p><div class="chips"><span class="chip">기념품 약 20,000원</span><span class="chip">교통 약 30,000원</span></div></div></div></article><article class="stop"><div class="time">18:00</div><div class="card"><div class="body"><h3>수원 도착</h3><p>1박 2일 마무리.</p><div class="chips"></div></div></div></article>
+  </div>
+  </section>
+
+  <section class="day day2" id="day2">
+    <div class="day-head"><div><div class="section-kicker">Day 2</div><h2>수주팔봉에서 청풍호까지</h2></div><span class="day-badge">출렁다리 · 생태체험 · 모노레일</span></div>
+    <div class="timeline">
+  <article class="stop"><div class="time">08:30</div><div class="card"><div class="body"><h3>조식 후 체크아웃</h3><p>수안보 꿩요리 거리 또는 숙소 인근에서 아침.</p><div class="chips"><span class="chip">4인 약 40,000원</span></div></div></div></article><article class="stop"><div class="time">09:30</div><div class="card"><div class="photo"><img src="https://img.thetravelnews.co.kr/2026/07/chungju-sujupalbong-bridge-walk.png" alt="수주팔봉 출렁다리" loading="lazy"></div><div class="body"><h3>수주팔봉</h3><p>달천 위 여덟 봉우리와 112m 출렁다리. 칼바위 능선과 강이 어우러져 사진 명소로 꼽힙니다.</p><div class="chips"><span class="chip">무료</span><span class="chip">출렁다리 동절기 09:00~17:00</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6a052065-1151-40c2-bafa-1d820f995158" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">11:00</div><div class="card"><div class="photo"><img src="https://file2.nocutnews.co.kr/newsroom/image/2026/05/04/202605041659367281_0.jpg" alt="충주자연생태체험관" loading="lazy"></div><div class="body"><h3>충주자연생태체험관</h3><p>충주호 옆 생태 전시관. 살아있는 동물 체험과 환경교육 프로그램, 옆 용교생태공원은 상시 개방이라 산책까지 이어집니다.</p><div class="chips"><span class="chip">어른 2,000원 · 어린이 500원</span><span class="chip">미취학 무료</span><span class="chip">10:00~18:00 · 월요일 휴관</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=8a6e7ebc-e526-47a3-954c-d35844a21cd7" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop meal"><div class="time">12:30</div><div class="card"><div class="body"><h3>점심 — 충주호 송어비빔회</h3><p>호반 드라이브하며 충주호 쪽으로 이동, 송어비빔회 또는 산채정식.</p><div class="chips"><span class="chip">4인 약 60,000원</span></div></div></div></article><article class="stop"><div class="time">14:00</div><div class="card"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/99/2511399_image2_1.jpg" alt="청풍호 관광모노레일" loading="lazy"></div><div class="body"><h3>청풍호 관광모노레일 · 비봉산</h3><p>모노레일을 타고 비봉산 전망대에 오르면 청풍호가 한눈에 펼쳐집니다. 충주에서 제천으로 넘어가는 확장 코스, 주말에는 오전 시간대가 좋습니다.</p><div class="chips"><span class="chip">충주 → 제천 이동</span><span class="chip">호수 전망</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=b9d03d6a-83f6-4772-9a3f-52fe7ef36bbd&big_area=33" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></div></article><article class="stop"><div class="time">16:00</div><div class="card"><div class="body"><h3>귀가 출발</h3><p>충주 사과빵·사과한과 기념품 구입 후 출발.</p><div class="chips"><span class="chip">기념품 약 20,000원</span><span class="chip">교통 약 30,000원</span></div></div></div></article><article class="stop"><div class="time">18:00</div><div class="card"><div class="body"><h3>수원 도착</h3><p>1박 2일 마무리.</p><div class="chips"></div></div></div></article>
   
 
-  <h2>예상 경비 (4인 가족 기준)</h2>
-  <div class="box"><table>
+</div>
+  </section>
+
+  <section class="info-wrap" id="travel-info">
+    <div class="section-kicker">Travel information</div>
+    <h2>필요할 때 펼쳐 보는 여행 정보</h2>
+    <details class="info" id="cost" open><summary>예상 경비 (4인 가족 기준)</summary><div class="info-body"><div class="box"><table>
     <tr><th>숙박</th><td>약 100,000~150,000원 (수안보 온천 호텔·펜션)</td></tr>
     <tr><th>식비</th><td>약 180,000원 (4끼 + 간식)</td></tr>
     <tr><th>입장·체험</th><td>약 30,000원 (놀이터·아쿠아리움·무지개길 무료, 과학관·생태체험관 소액)</td></tr>
     <tr><th>교통</th><td>약 60,000원 (왕복 유류비·통행료)</td></tr>
     <tr><th>합계</th><td><b>약 370,000~420,000원</b></td></tr>
-  </table></div>
-
-  <h2>추천 숙박업소 (가격 적당한 곳)</h2>
-  <div class="zones">
+  </table></div></div></details>
+    <details class="info" id="lodging"><summary>추천 숙박업소 (가격 적당한 곳)</summary><div class="info-body"><div class="zones">
     <div class="zone"><h3>수안보 온천 힐링호텔</h3><p>전 객실 자연 용출 온천수, 수안보 정류소 도보 3분, 평점 8.9. 시설은 다소 오래됐지만 물이 좋다는 후기가 많습니다.</p><p class="price">약 46,000원~ / 1박</p></div>
     <div class="zone"><h3>수안보사이판온천호텔</h3><p>수안보 대표 온천 호텔 중 하나, 평점 7.8, 온천 대욕장 이용 가능.</p><p class="price">약 75,000원~ / 1박</p></div>
     <div class="zone"><h3>수안보상록호텔</h3><p>리모델링한 객실로 평점 8.7. 깔끔한 숙소를 원할 때 추천.</p><p class="price">약 92,000원~ / 1박</p></div>
     <div class="zone"><h3>충주 월악드림펜션</h3><p>월악산 자락 펜션, 가족 단위 객실.</p><p class="price">약 100,000원~ / 1박</p></div>
     <div class="zone"><h3>해와달펜션</h3><p>4인 가족 객실 기준.</p><p class="price">약 120,000원~ / 1박</p></div>
     <div class="zone"><h3>라마다 바이 윈덤 수안보</h3><p>평일 약 129,000원, 토요일 약 150,000원 선.</p><p class="price">약 129,000원~ / 1박</p></div>
-  </div>
-
-  <h2>대표 명소 TOP 12 — 일정에 더 넣고 싶을 때</h2>
-  <div class="grid"><article class="spot"><div class="photo"><img src="https://img.thetravelnews.co.kr/2026/08/chungju-agobong-lake-islets-view.png" alt="악어봉" loading="lazy"><span class="rank">1</span></div><div class="body"><h3>악어봉</h3><p>충주호에 잠긴 산자락이 악어떼가 물로 들어가는 모습. 2024년 9월 탐방로 전면 개방 후 충주 최고 핫플.</p><div class="chips"><span class=chip>무료</span><span class=chip>왕복 1.8km · 약 1시간 30분</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=0167f6e1-ce85-44e6-b907-1eff320ba5ca" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=36678b80-e1b0-493e-b37e-9d5dcf0c829a" alt="수안보온천" loading="lazy"><span class="rank">2</span></div><div class="body"><h3>수안보온천</h3><p>국내 최초 자연 용출 온천으로 꼽히는 왕의 온천. 마을 전체가 같은 온천수입니다.</p><div class="chips"><span class=chip>무료 족욕길</span><span class=chip>꿩요리 향토 음식</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=8442e76c-13b1-431e-a2ba-7e673a7e2f78" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/79/2779379_image2_1.jpg" alt="활옥동굴" loading="lazy"><span class="rank">3</span></div><div class="body"><h3>활옥동굴</h3><p>국내 최대급 동굴 테마파크, 동굴 속 투명카약. 2026년 9월부터 휴업 소식 — 재개장 확인 필수.</p><div class="chips"><span class=chip>성인 10,000원 + 카약 5,000원</span><span class=chip>현재 휴업 중</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=3932cff7-3d3e-4db0-a813-52ca9154baea&con_type=11000" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/17/3561117_image2_1.JPG" alt="탄금대" loading="lazy"><span class="rank">4</span></div><div class="body"><h3>탄금대</h3><p>악성 우륵이 가야금을 타던 남한강 절벽 위 송림. 신립 장군 배수진 전장이기도 합니다.</p><div class="chips"><span class=chip>무료</span><span class=chip>산책로·전망대</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=50d4d49d-61b7-4939-abc3-7347525f0061" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://korplaylist.com/images/generated/unique/chungbuk-main-photo-chungbuk-chungju-jungangtap-tangeumho-rainbow-walk-20260818.jpg?v=db1a6960967b" alt="중앙탑사적공원" loading="lazy"><span class="rank">5</span></div><div class="body"><h3>중앙탑사적공원</h3><p>국토의 중앙에 선 국보 칠층석탑. 충주박물관·조각공원이 함께 있습니다.</p><div class="chips"><span class=chip>무료</span><span class=chip>상시 개방</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=685173e1-eefb-4289-909f-c51a668bf3b6" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://img.thetravelnews.co.kr/2026/07/chungju-sujupalbong-bridge-walk.png" alt="수주팔봉" loading="lazy"><span class="rank">6</span></div><div class="body"><h3>수주팔봉</h3><p>달천 위 팔봉과 112m 출렁다리, 캠핑·차박 성지.</p><div class="chips"><span class=chip>동절기 09:00~17:00</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6a052065-1151-40c2-bafa-1d820f995158" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/73/3560673_image2_1.JPG" alt="충주호 종댕이길" loading="lazy"><span class="rank">7</span></div><div class="body"><h3>충주호 종댕이길</h3><p>심항산을 휘돌며 충주호를 끼고 걷는 숲 둘레길, 주황색 출렁다리.</p><div class="chips"><span class=chip>무료</span><span class=chip>핵심 코스 약 1시간 30분</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=40c626ef-db7d-48bc-953f-37c12a8ac031" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/45/3393945_image2_1.JPG" alt="충주호 유람선" loading="lazy"><span class="rank">8</span></div><div class="body"><h3>충주호 유람선</h3><p>충주에서 단양까지 130리 뱃길, 월악산·옥순봉 절경을 수상에서.</p><div class="chips"><span class=chip>성인 왕복 약 19,000원</span></div></div></article><article class="spot"><div class="photo"><img src="https://image.inews24.com/v1/2a7b6eacf2b31e.jpg" alt="충주아쿠아리움" loading="lazy"><span class="rank">9</span></div><div class="body"><h3>충주아쿠아리움</h3><p>탄금공원 안 민물고기 수족관, 비 오는 날 아이들과 가기 가장 좋은 실내 코스.</p><div class="chips"><span class=chip>2026년 연말까지 무료</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2df7aa2f-dd95-4042-a780-46956ce4f0a7" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://img8.yna.co.kr/etc/inner/KR/2021/01/15/AKR20210115038500064_01_i_P4.jpg" alt="탄금호무지개길" loading="lazy"><span class="rank">10</span></div><div class="body"><h3>탄금호무지개길</h3><p>호수 위 부유식 다리 야경, 한국관광 100선.</p><div class="chips"><span class=chip>무료</span><span class=chip>약 1시간</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=17eefcd0-a27d-4352-9a86-eaffb2388ab2" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://cdn.ggbn.co.kr/news/photo/201504/28649_25819_5813.jpg" alt="미륵대원지" loading="lazy"><span class="rank">11</span></div><div class="body"><h3>미륵대원지</h3><p>하늘재 아래 고려 초 절터, 국내 유일 북쪽을 바라보는 석불입상.</p><div class="chips"><span class=chip>하늘재 산책 연계</span></div></div></article><article class="spot"><div class="photo"><img src="https://www.korea.kr/newsWeb/resources/temp/images/000356/3_img.jpg" alt="오대호아트팩토리" loading="lazy"><span class="rank">12</span></div><div class="body"><h3>오대호아트팩토리</h3><p>폐교를 리모델링한 정크아트 공간, 만지고 타보는 체험.</p><div class="chips"><span class=chip>아이 동반 추천</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=c4fc401f-0a64-4081-a027-42d233a37970" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article></div>
-  <p class="note" style="margin-top:14px">함께 보면 좋은 곳: 충주 고구려비전시관(국내 유일 고구려 석비, 중앙탑 권역), 비내섬(드라마 '사랑의 불시착' 촬영지 갈대섬), 충주 라이트월드(야간 조명 테마파크), 충주세계무술공원.</p>
-
-  <h2>권역부터 정하면 동선이 쉬워집니다</h2>
-  <div class="zones">
+  </div></div></details>
+    <details class="info" id="top12"><summary>대표 명소 TOP 12 — 일정에 더 넣고 싶을 때</summary><div class="info-body"><div class="grid"><article class="spot"><div class="photo"><img src="https://img.thetravelnews.co.kr/2026/08/chungju-agobong-lake-islets-view.png" alt="악어봉" loading="lazy"><span class="rank">1</span></div><div class="body"><h3>악어봉</h3><p>충주호에 잠긴 산자락이 악어떼가 물로 들어가는 모습. 2024년 9월 탐방로 전면 개방 후 충주 최고 핫플.</p><div class="chips"><span class=chip>무료</span><span class=chip>왕복 1.8km · 약 1시간 30분</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=0167f6e1-ce85-44e6-b907-1eff320ba5ca" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=36678b80-e1b0-493e-b37e-9d5dcf0c829a" alt="수안보온천" loading="lazy"><span class="rank">2</span></div><div class="body"><h3>수안보온천</h3><p>국내 최초 자연 용출 온천으로 꼽히는 왕의 온천. 마을 전체가 같은 온천수입니다.</p><div class="chips"><span class=chip>무료 족욕길</span><span class=chip>꿩요리 향토 음식</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=8442e76c-13b1-431e-a2ba-7e673a7e2f78" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/79/2779379_image2_1.jpg" alt="활옥동굴" loading="lazy"><span class="rank">3</span></div><div class="body"><h3>활옥동굴</h3><p>국내 최대급 동굴 테마파크, 동굴 속 투명카약. 2026년 9월부터 휴업 소식 — 재개장 확인 필수.</p><div class="chips"><span class=chip>성인 10,000원 + 카약 5,000원</span><span class=chip>현재 휴업 중</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=3932cff7-3d3e-4db0-a813-52ca9154baea&con_type=11000" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/17/3561117_image2_1.JPG" alt="탄금대" loading="lazy"><span class="rank">4</span></div><div class="body"><h3>탄금대</h3><p>악성 우륵이 가야금을 타던 남한강 절벽 위 송림. 신립 장군 배수진 전장이기도 합니다.</p><div class="chips"><span class=chip>무료</span><span class=chip>산책로·전망대</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=50d4d49d-61b7-4939-abc3-7347525f0061" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://korplaylist.com/images/generated/unique/chungbuk-main-photo-chungbuk-chungju-jungangtap-tangeumho-rainbow-walk-20260818.jpg?v=db1a6960967b" alt="중앙탑사적공원" loading="lazy"><span class="rank">5</span></div><div class="body"><h3>중앙탑사적공원</h3><p>국토의 중앙에 선 국보 칠층석탑. 충주박물관·조각공원이 함께 있습니다.</p><div class="chips"><span class=chip>무료</span><span class=chip>상시 개방</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=685173e1-eefb-4289-909f-c51a668bf3b6" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://img.thetravelnews.co.kr/2026/07/chungju-sujupalbong-bridge-walk.png" alt="수주팔봉" loading="lazy"><span class="rank">6</span></div><div class="body"><h3>수주팔봉</h3><p>달천 위 팔봉과 112m 출렁다리, 캠핑·차박 성지.</p><div class="chips"><span class=chip>동절기 09:00~17:00</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6a052065-1151-40c2-bafa-1d820f995158" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/73/3560673_image2_1.JPG" alt="충주호 종댕이길" loading="lazy"><span class="rank">7</span></div><div class="body"><h3>충주호 종댕이길</h3><p>심항산을 휘돌며 충주호를 끼고 걷는 숲 둘레길, 주황색 출렁다리.</p><div class="chips"><span class=chip>무료</span><span class=chip>핵심 코스 약 1시간 30분</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=40c626ef-db7d-48bc-953f-37c12a8ac031" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://tong.visitkorea.or.kr/cms/resource/45/3393945_image2_1.JPG" alt="충주호 유람선" loading="lazy"><span class="rank">8</span></div><div class="body"><h3>충주호 유람선</h3><p>충주에서 단양까지 130리 뱃길, 월악산·옥순봉 절경을 수상에서.</p><div class="chips"><span class=chip>성인 왕복 약 19,000원</span></div></div></article><article class="spot"><div class="photo"><img src="https://image.inews24.com/v1/2a7b6eacf2b31e.jpg" alt="충주아쿠아리움" loading="lazy"><span class="rank">9</span></div><div class="body"><h3>충주아쿠아리움</h3><p>탄금공원 안 민물고기 수족관, 비 오는 날 아이들과 가기 가장 좋은 실내 코스.</p><div class="chips"><span class=chip>2026년 연말까지 무료</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=2df7aa2f-dd95-4042-a780-46956ce4f0a7" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://img8.yna.co.kr/etc/inner/KR/2021/01/15/AKR20210115038500064_01_i_P4.jpg" alt="탄금호무지개길" loading="lazy"><span class="rank">10</span></div><div class="body"><h3>탄금호무지개길</h3><p>호수 위 부유식 다리 야경, 한국관광 100선.</p><div class="chips"><span class=chip>무료</span><span class=chip>약 1시간</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=17eefcd0-a27d-4352-9a86-eaffb2388ab2" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article><article class="spot"><div class="photo"><img src="https://cdn.ggbn.co.kr/news/photo/201504/28649_25819_5813.jpg" alt="미륵대원지" loading="lazy"><span class="rank">11</span></div><div class="body"><h3>미륵대원지</h3><p>하늘재 아래 고려 초 절터, 국내 유일 북쪽을 바라보는 석불입상.</p><div class="chips"><span class=chip>하늘재 산책 연계</span></div></div></article><article class="spot"><div class="photo"><img src="https://www.korea.kr/newsWeb/resources/temp/images/000356/3_img.jpg" alt="오대호아트팩토리" loading="lazy"><span class="rank">12</span></div><div class="body"><h3>오대호아트팩토리</h3><p>폐교를 리모델링한 정크아트 공간, 만지고 타보는 체험.</p><div class="chips"><span class=chip>아이 동반 추천</span></div><a class="srclink" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=c4fc401f-0a64-4081-a027-42d233a37970" target="_blank" rel="noopener">자세히 보기 → 대한민국 구석구석</a></div></article></div>
+  <p class="note" style="margin-top:14px">함께 보면 좋은 곳: 충주 고구려비전시관(국내 유일 고구려 석비, 중앙탑 권역), 비내섬(드라마 '사랑의 불시착' 촬영지 갈대섬), 충주 라이트월드(야간 조명 테마파크), 충주세계무술공원.</p></div></details>
+    <details class="info" id="zones"><summary>권역부터 정하면 동선이 쉬워집니다</summary><div class="info-body"><div class="zones">
     <div class="zone"><h3>북서 · 중앙탑·탄금대 라인</h3><p>중앙탑공원, 탄금호무지개길, 탄금대, 충주아쿠아리움이 가까이 모여 반나절에 묶어 보기 좋습니다. 대부분 무료입니다.</p></div>
     <div class="zone"><h3>동쪽 · 충주호 라인</h3><p>악어봉, 종댕이길, 활옥동굴, 충주호 유람선이 호수를 따라 이어집니다. 전망과 트레킹이 핵심입니다.</p></div>
     <div class="zone"><h3>남쪽 · 수안보 온천 라인</h3><p>수안보온천, 수주팔봉, 미륵대원지. 숙소를 이쪽에 잡고 저녁 온천욕으로 마무리하는 동선이 좋습니다.</p></div>
-  </div>
+  </div></div></details>
+    <details class="info" id="ic"><summary>가는 길 — IC 정보</summary><div class="info-body"><div class="box"><table>
+    <tr><th>수원 출발</th><td>영동고속도로 → 여주JC → 중부내륙고속도로 (약 1시간 30분~2시간)</td></tr>
+    <tr><th>북충주IC</th><td>중앙탑 · 탄금대 · 탄금공원(아쿠아리움·나무숲놀이터) · 시내 방면 — 82번 지방도(탄금대로)</td></tr>
+    <tr><th>충주IC</th><td>수안보온천 · 월악산 방면 — 3번 국도</td></tr>
+    <tr><th>동충주IC</th><td>충주호 · 제천(청풍호) 방면 — 평택제천고속도로</td></tr>
+  </table></div></div></details>
+  </section>
 </main>
-<footer>BK Travel · 가족 여행 페이지 · 가격은 2026년 12월 기준 참고용입니다</footer>
+<footer>BK Travel · 계획에서 추억으로 이어지는 가족 여행 기록 · 가격은 2026년 12월 기준 참고용입니다</footer>
 </body>
 </html>
